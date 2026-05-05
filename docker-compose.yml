@@ -1,0 +1,19 @@
+services:
+  mecanum_robot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mecanum_robot:jazzy
+    container_name: mecanum_robot
+    # host network required for ROS2 DDS discovery across the network
+    network_mode: host
+    environment:
+      - ROS_DOMAIN_ID=0
+    devices:
+      # serial port for LiDAR (sllidar)
+      - /dev/ttyUSB0:/dev/ttyUSB0
+      # serial port for microcontroller / motor driver
+      - /dev/ttyACM0:/dev/ttyACM0
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
