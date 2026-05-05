@@ -28,6 +28,9 @@ SHELL ["/bin/bash", "-c"]
 RUN source /opt/ros/jazzy/setup.bash \
     && colcon build --symlink-install
 
+RUN echo "source /opt/ros/jazzy/setup.bash" >> /root/.bashrc \
+    && echo "source /ros2_ws/install/setup.bash" >> /root/.bashrc
+
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
