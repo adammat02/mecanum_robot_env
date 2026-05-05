@@ -19,7 +19,9 @@ RUN git clone https://github.com/adammat02/mecanum_robot.git \
 WORKDIR /ros2_ws
 
 RUN rosdep update --rosdistro jazzy \
-    && rosdep install --from-paths src --ignore-src -r -y
+    && apt-get update \
+    && rosdep install --from-paths src --ignore-src -r -y \
+    && rm -rf /var/lib/apt/lists/*
 
 SHELL ["/bin/bash", "-c"]
 
